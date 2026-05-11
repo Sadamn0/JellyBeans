@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JellyBeans TV – Nursery Rhymes & Kids Songs</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════════ */
+:root {
+  --jb-red:    #FF3D5A;
+  --jb-yellow: #FFD93D;
+  --jb-green:  #06D6A0;
+  --jb-blue:   #4ECDC4;
+  --jb-purple: #A855F7;
+  --jb-orange: #FF8C42;
+  --jb-pink:   #FF6EB4;
+  --jb-dark:   #1A0A2E;
+  --jb-cream:  #FFFBF0;
+  --nav-h:     72px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--jb-cream);
+  color: var(--jb-dark);
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23FFD93D' stroke='%23FF3D5A' stroke-width='2'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* ══════════════════════════════════════
+   FLOATING BUBBLES BG
+══════════════════════════════════════ */
+.bubbles-bg {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+}
+.bubble {
+  position: absolute; border-radius: 50%; opacity: 0.07;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(110vh) scale(0.8); opacity: 0; }
+  10%  { opacity: 0.07; }
+  90%  { opacity: 0.07; }
+  100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(26, 10, 46, 0.95);
+  backdrop-filter: blur(20px);
+  display: flex; align-items: center;
+  padding: 0 40px;
+  gap: 32px;
+  border-bottom: 3px solid var(--jb-yellow);
+}
+.nav-logo {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--jb-yellow);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+  letter-spacing: -0.5px;
+}
+.nav-logo span { font-size: 1.6rem; }
+.nav-logo img {
+  height: 99px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.28));
+}
+.nav-links {
+  display: flex; gap: 6px; margin-left: auto; list-style: none;
+}
+.nav-links a {
+  text-decoration: none; color: rgba(255,255,255,0.8);
+  font-weight: 700; font-size: 0.9rem;
+  padding: 8px 18px; border-radius: 50px;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.nav-links a:hover {
+  background: var(--jb-yellow); color: var(--jb-dark);
+}
+.nav-sub-btn {
+  background: var(--jb-red) !important;
+  color: #fff !important;
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-sub-btn:hover { background: #ff0026 !important; color: #fff !important; }
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  padding-top: var(--nav-h);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 30% 40%, #2D0A5E 0%, #1A0A2E 50%, #0D0520 100%);
+}
+.hero-glow {
+  position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+}
+.glow-1 { width: 500px; height: 500px; background: rgba(255,61,90,0.25); top: -100px; left: -100px; animation: pulse 4s ease-in-out infinite; }
+.glow-2 { width: 400px; height: 400px; background: rgba(78,205,196,0.2); bottom: 0; right: -80px; animation: pulse 4s ease-in-out infinite 2s; }
+.glow-3 { width: 300px; height: 300px; background: rgba(255,217,61,0.15); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse 3s ease-in-out infinite 1s; }
+@keyframes pulse { 0%,100%{opacity:0.6; transform:scale(1)} 50%{opacity:1; transform:scale(1.15)} }
+
+.hero-content { position: relative; z-index: 2; max-width: 800px; padding: 40px 24px; }
+
+.hero-emoji-row {
+  display: flex; justify-content: center; gap: 16px;
+  font-size: 52px; margin-bottom: 28px;
+}
+.he1 { animation: wiggle 2s ease-in-out infinite; }
+.he2 { animation: wiggle 2s ease-in-out infinite 0.3s; }
+.he3 { animation: wiggle 2s ease-in-out infinite 0.6s; }
+.he4 { animation: wiggle 2s ease-in-out infinite 0.9s; }
+.he5 { animation: wiggle 2s ease-in-out infinite 1.2s; }
+@keyframes wiggle {
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-12px) rotate(5deg)}
+}
+
+.hero h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 900; line-height: 1;
+  background: linear-gradient(135deg, #FFD93D 0%, #FF8C42 30%, #FF6EB4 60%, #4ECDC4 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+.hero h1 .tv { color: var(--jb-red); -webkit-text-fill-color: var(--jb-red); }
+
+.hero-tagline {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  color: rgba(255,255,255,0.85);
+  font-weight: 600; margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+
+.hero-stats {
+  display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px; padding: 14px 24px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.8rem; font-weight: 900; color: var(--jb-yellow);
+  line-height: 1;
+}
+.stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--jb-red), #FF6B35);
+  color: #fff; text-decoration: none;
+  font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 800;
+  padding: 16px 36px; border-radius: 50px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 32px rgba(255,61,90,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(255,61,90,0.5); }
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.3);
+  color: #fff; text-decoration: none;
+  font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 800;
+  padding: 16px 36px; border-radius: 50px;
+  display: flex; align-items: center; gap: 10px;
+  transition: all 0.2s; letter-spacing: 0.5px;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: var(--jb-yellow); color: var(--jb-yellow); }
+
+.scroll-hint {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.4); font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: bounce2 2s ease-in-out infinite;
+}
+@keyframes bounce2 { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+/* ══════════════════════════════════════
+   SECTION COMMONS
+══════════════════════════════════════ */
+section { padding: 80px 24px; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--jb-yellow); color: var(--jb-dark);
+  font-family: 'Baloo 2', cursive; font-weight: 900;
+  font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+  padding: 6px 20px; border-radius: 50px;
+  margin-bottom: 16px;
+  box-shadow: 3px 3px 0 var(--jb-orange);
+}
+.section-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900; line-height: 1.1;
+  margin-bottom: 14px;
+}
+.section-sub {
+  font-size: 1.05rem; color: #666; font-weight: 600;
+  max-width: 560px; line-height: 1.7;
+  margin-bottom: 48px;
+}
+
+/* ══════════════════════════════════════
+   ABOUT STRIP
+══════════════════════════════════════ */
+.about-strip {
+  background: var(--jb-dark);
+  overflow: hidden; padding: 0;
+}
+.about-ticker {
+  display: flex; gap: 0;
+  animation: ticker 20s linear infinite;
+  white-space: nowrap;
+}
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.ticker-item {
+  padding: 18px 40px;
+  font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  border-right: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 10px;
+}
+.ticker-item span { color: var(--jb-yellow); }
+
+/* ══════════════════════════════════════
+   FEATURES / WHY US
+══════════════════════════════════════ */
+.features { background: #fff; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.feat-card {
+  border-radius: 28px; padding: 36px 28px;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 2.5px solid transparent;
+}
+.feat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  border-color: rgba(0,0,0,0.06);
+}
+.feat-card:nth-child(1) { background: linear-gradient(145deg, #FFF0F0, #FFE5EB); }
+.feat-card:nth-child(2) { background: linear-gradient(145deg, #FFFBEA, #FFF3C4); }
+.feat-card:nth-child(3) { background: linear-gradient(145deg, #EAFAF6, #D5F5EC); }
+.feat-card:nth-child(4) { background: linear-gradient(145deg, #EEF6FF, #DBEEFF); }
+.feat-card:nth-child(5) { background: linear-gradient(145deg, #F9F0FF, #EFE0FF); }
+.feat-card:nth-child(6) { background: linear-gradient(145deg, #FFF4EE, #FFE8D6); }
+
+.feat-icon {
+  font-size: 52px; display: block; margin-bottom: 18px;
+  animation: iconBob 3s ease-in-out infinite;
+}
+.feat-card:nth-child(2) .feat-icon { animation-delay: 0.4s; }
+.feat-card:nth-child(3) .feat-icon { animation-delay: 0.8s; }
+.feat-card:nth-child(4) .feat-icon { animation-delay: 1.2s; }
+.feat-card:nth-child(5) .feat-icon { animation-delay: 1.6s; }
+.feat-card:nth-child(6) .feat-icon { animation-delay: 2s; }
+@keyframes iconBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+.feat-title {
+  font-family: 'Baloo 2', cursive; font-size: 1.25rem; font-weight: 900;
+  margin-bottom: 10px;
+}
+.feat-desc { font-size: 0.95rem; line-height: 1.65; color: #555; font-weight: 600; }
+
+/* ══════════════════════════════════════
+   POPULAR VIDEOS
+══════════════════════════════════════ */
+.videos { background: var(--jb-cream); }
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+.vid-card {
+  background: #fff;
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.07);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 2px solid rgba(0,0,0,0.04);
+}
+.vid-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 50px rgba(0,0,0,0.13);
+}
+.vid-thumb {
+  position: relative; padding-top: 56.25%; overflow: hidden;
+}
+.vid-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.vid-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.vid-link:focus-visible {
+  outline: 3px solid var(--jb-yellow);
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+.vid-thumb-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 72px;
+}
+.vt1 { background: linear-gradient(135deg, #FF3D5A, #FF8C42); }
+.vt2 { background: linear-gradient(135deg, #4ECDC4, #4DA8DA); }
+.vt3 { background: linear-gradient(135deg, #A855F7, #FF6EB4); }
+.vt4 { background: linear-gradient(135deg, #FFD93D, #FF8C42); }
+.vt5 { background: linear-gradient(135deg, #06D6A0, #4ECDC4); }
+.vt6 { background: linear-gradient(135deg, #FF6EB4, #A855F7); }
+
+.vid-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.2s;
+}
+.vid-card:hover .vid-play { opacity: 1; }
+.play-btn {
+  width: 56px; height: 56px; background: rgba(255,255,255,0.95);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transform: scale(0.9); transition: transform 0.2s;
+}
+.vid-card:hover .play-btn { transform: scale(1); }
+
+.vid-duration {
+  position: absolute; bottom: 10px; right: 10px;
+  background: rgba(0,0,0,0.75); color: #fff;
+  font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+}
+
+.vid-info { padding: 18px 20px 20px; }
+.vid-title {
+  font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 800;
+  margin-bottom: 8px; line-height: 1.3;
+}
+.vid-meta { display: flex; gap: 14px; align-items: center; }
+.vid-views { font-size: 0.82rem; color: #888; font-weight: 700; }
+.vid-tag {
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 50px;
+}
+.tag-red { background: #FFEEF0; color: var(--jb-red); }
+.tag-blue { background: #EEF6FF; color: #3B82F6; }
+.tag-green { background: #EAFAF6; color: #10B981; }
+.tag-purple { background: #F5EEFF; color: var(--jb-purple); }
+.tag-yellow { background: #FFFBEA; color: #D97706; }
+
+.vid-cta {
+  text-align: center; margin-top: 48px;
+}
+
+/* ══════════════════════════════════════
+   CATEGORIES
+══════════════════════════════════════ */
+.categories { background: var(--jb-dark); overflow: hidden; }
+.categories .section-title { color: #fff; }
+.categories .section-sub { color: rgba(255,255,255,0.6); }
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+.cat-card {
+  border-radius: 22px; padding: 28px 16px;
+  text-align: center;
+  border: 2px solid rgba(255,255,255,0.08);
+  cursor: pointer; transition: all 0.3s;
+  background: rgba(255,255,255,0.05);
+}
+.cat-card:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--jb-yellow);
+}
+.cat-icon { font-size: 42px; display: block; margin-bottom: 12px; }
+.cat-name {
+  font-family: 'Baloo 2', cursive; font-size: 0.95rem; font-weight: 800;
+  color: #fff; margin-bottom: 4px;
+}
+.cat-count { font-size: 0.78rem; color: rgba(255,255,255,0.45); font-weight: 700; }
+
+/* ══════════════════════════════════════
+   CHARACTERS
+══════════════════════════════════════ */
+.characters { background: #fff; }
+.chars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+.char-card {
+  border-radius: 28px; padding: 36px 20px;
+  text-align: center; position: relative; overflow: hidden;
+  transition: transform 0.3s;
+}
+.char-card { cursor: pointer; }
+.char-card:focus-visible {
+  outline: 3px solid var(--jb-yellow);
+  outline-offset: 4px;
+}
+.char-card:hover { transform: translateY(-6px) rotate(-1deg); }
+.char-card:nth-child(1) { background: linear-gradient(145deg, #FF3D5A, #FF8C42); }
+.char-card:nth-child(2) { background: linear-gradient(145deg, #4ECDC4, #3B82F6); }
+.char-card:nth-child(3) { background: linear-gradient(145deg, #A855F7, #FF6EB4); }
+.char-card:nth-child(4) { background: linear-gradient(145deg, #FFD93D, #FF8C42); }
+.char-card:nth-child(5) { background: linear-gradient(145deg, #06D6A0, #4ECDC4); }
+
+.char-avatar {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255,255,255,0.22);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  border: 3px solid rgba(255,255,255,0.35);
+}
+.char-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.char-name {
+  font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 900;
+  color: #fff; margin-bottom: 6px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.char-role {
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  background: rgba(255,255,255,0.25); color: #fff;
+  padding: 4px 14px; border-radius: 50px; display: inline-block;
+  margin-bottom: 10px;
+}
+.char-desc { font-size: 0.88rem; color: rgba(255,255,255,0.85); font-weight: 600; line-height: 1.5; }
+
+/* ══════════════════════════════════════
+   CHARACTER POPUP MODAL
+══════════════════════════════════════ */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 2000;
+}
+.modal.is-open { display: block; }
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 5, 32, 0.65);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.modal.is-open .modal-backdrop { opacity: 1; }
+.modal-panel {
+  position: relative;
+  max-width: 560px;
+  margin: min(12vh, 120px) auto 0;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  overflow: hidden;
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease;
+}
+.modal.is-open .modal-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.modal-top {
+  padding: 22px 22px 14px;
+  background: linear-gradient(135deg, rgba(255,61,90,0.14), rgba(78,205,196,0.14));
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 0;
+  background: rgba(26,10,46,0.08);
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--jb-dark);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.modal-close:hover { transform: scale(1.06); background: rgba(26,10,46,0.12); }
+.modal-close:focus-visible { outline: 3px solid var(--jb-yellow); outline-offset: 2px; }
+.modal-hero {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.modal-avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+  border: 3px solid rgba(255,255,255,0.8);
+}
+.modal-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modal-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.7rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+  color: var(--jb-dark);
+}
+.modal-role {
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255,61,90,0.12);
+  color: var(--jb-red);
+}
+.modal-body { padding: 16px 22px 22px; }
+.modal-desc { font-size: 1rem; line-height: 1.7; color: #444; font-weight: 650; }
+.no-scroll { overflow: hidden; }
+
+/* ══════════════════════════════════════
+   SUBSCRIBE CTA
+══════════════════════════════════════ */
+.subscribe-cta {
+  background: linear-gradient(135deg, #FF3D5A 0%, #A855F7 50%, #4ECDC4 100%);
+  text-align: center; padding: 100px 24px;
+  position: relative; overflow: hidden;
+}
+.subscribe-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-emoji { font-size: 80px; display: block; margin-bottom: 24px; animation: popIn 0.6s ease-out; }
+@keyframes popIn { 0%{transform:scale(0) rotate(-20deg)} 80%{transform:scale(1.1) rotate(5deg)} 100%{transform:scale(1) rotate(0)} }
+.cta-title {
+  font-family: 'Baloo 2', cursive; font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 900; color: #fff; margin-bottom: 16px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.cta-sub { font-size: 1.1rem; color: rgba(255,255,255,0.85); font-weight: 600; margin-bottom: 40px; line-height: 1.6; }
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-white {
+  background: #fff; color: var(--jb-red);
+  text-decoration: none; font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 900;
+  padding: 16px 40px; border-radius: 50px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-white:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.3); }
+.btn-outline-white {
+  background: transparent; border: 3px solid rgba(255,255,255,0.6);
+  color: #fff; text-decoration: none;
+  font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 900;
+  padding: 14px 36px; border-radius: 50px;
+  display: flex; align-items: center; gap: 10px;
+  transition: all 0.2s;
+}
+.btn-outline-white:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+.testimonials { background: var(--jb-cream); }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.testi-card {
+  background: #fff; border-radius: 24px; padding: 32px 28px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  border: 2px solid rgba(0,0,0,0.04);
+  transition: transform 0.2s;
+}
+.testi-card:hover { transform: translateY(-4px); }
+.stars { font-size: 1.2rem; margin-bottom: 14px; }
+.testi-text {
+  font-size: 0.98rem; line-height: 1.7; color: #444; font-weight: 600;
+  margin-bottom: 20px; font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { font-size: 32px; }
+.testi-name { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800; }
+.testi-role { font-size: 0.78rem; color: #888; font-weight: 700; }
+
+/* ══════════════════════════════════════
+   NEWSLETTER
+══════════════════════════════════════ */
+.newsletter {
+  background: var(--jb-dark); padding: 80px 24px;
+}
+.newsletter-inner {
+  max-width: 600px; margin: 0 auto; text-align: center;
+}
+.newsletter h2 {
+  font-family: 'Baloo 2', cursive; font-size: 2.4rem; font-weight: 900;
+  color: #fff; margin-bottom: 12px;
+}
+.newsletter p { color: rgba(255,255,255,0.65); font-size: 1rem; font-weight: 600; margin-bottom: 32px; }
+.nl-form {
+  display: flex; gap: 12px; max-width: 480px; margin: 0 auto;
+}
+.nl-input {
+  flex: 1; padding: 16px 22px; border-radius: 50px;
+  border: 2px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: #fff; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 600;
+  outline: none; transition: border-color 0.2s;
+}
+.nl-input::placeholder { color: rgba(255,255,255,0.4); }
+.nl-input:focus { border-color: var(--jb-yellow); }
+.nl-btn {
+  background: var(--jb-yellow); color: var(--jb-dark);
+  border: none; cursor: pointer;
+  font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 900;
+  padding: 16px 28px; border-radius: 50px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+.nl-btn:hover { transform: scale(1.05); box-shadow: 0 6px 24px rgba(255,217,61,0.4); }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  background: #0D0520; padding: 60px 24px 32px;
+  border-top: 3px solid rgba(255,217,61,0.2);
+}
+.footer-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+  margin-bottom: 48px;
+}
+@media(max-width:768px){ .footer-grid{ grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media(max-width:480px){ .footer-grid{ grid-template-columns: 1fr; } }
+
+.footer-brand .logo-text {
+  font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 900;
+  color: var(--jb-yellow); margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+}
+.footer-brand .logo-text img {
+  height: 56px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+}
+.footer-brand p { color: rgba(255,255,255,0.55); font-size: 0.92rem; line-height: 1.7; font-weight: 600; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+.social-btn {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; text-decoration: none;
+  transition: transform 0.2s;
+}
+.social-btn:hover { transform: scale(1.15) rotate(-5deg); }
+.s-yt { background: #FF0000; }
+.s-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.s-fb { background: #1877F2; }
+.s-tt { background: #000; }
+
+.footer-col h4 {
+  font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 900;
+  color: #fff; margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  text-decoration: none; color: rgba(255,255,255,0.5);
+  font-size: 0.9rem; font-weight: 600;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--jb-yellow); }
+
+.footer-bottom {
+  max-width: 1100px; margin: 0 auto;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 0.85rem; color: rgba(255,255,255,0.35); font-weight: 700; }
+.footer-made { font-size: 0.85rem; color: rgba(255,255,255,0.35); font-weight: 700; }
+.footer-made span { color: var(--jb-red); }
+
+/* ══════════════════════════════════════
+   RESPONSIVE NAV
+══════════════════════════════════════ */
+@media(max-width:768px){
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-emoji-row { font-size: 36px; gap: 10px; }
+  .nav-logo img { height: 46px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED BUBBLES BACKGROUND -->
+<div class="bubbles-bg" id="bubblesContainer"></div>
+
+<!-- ══════ NAV ══════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="assets/jellybeans-logo.png" alt="JellyBeans TV logo" />
+    <span class="logo-text" >JellyBeans TV</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#characters">Characters</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://www.youtube.com/@JellyBeansTV-NurseryRhymesKids" target="_blank" class="nav-sub-btn">▶ Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero" id="home">
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+  <div class="hero-glow glow-3"></div>
+  <div class="hero-content">
+    <div class="hero-emoji-row">
+      <span class="he1">🎵</span>
+      <span class="he2">🐱</span>
+      <span class="he3">🍬</span>
+      <span class="he4">🐭</span>
+      <span class="he5">🌈</span>
+    </div>
+    <h1>JellyBeans <span class="tv">TV</span></h1>
+    <p class="hero-tagline">Nursery Rhymes & Kids Songs 🎶 · Fun Learning for Little Ones!</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num">🌈</div>
+        <div class="stat-label">Colorful Animations</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">🎵</div>
+        <div class="stat-label">Catchy Songs</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">👶</div>
+        <div class="stat-label">Ages 2–6</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">📺</div>
+        <div class="stat-label">New Videos Weekly</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="https://www.youtube.com/@JellyBeansTV-NurseryRhymesKids" target="_blank" class="btn-primary">
+        ▶ Watch on YouTube
+      </a>
+      <a href="#videos" class="btn-secondary">
+        🎬 Browse Videos
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll Down</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ══════ TICKER ══════ -->
+<div class="about-strip">
+  <div class="about-ticker" id="ticker">
+    <div class="ticker-item">🎵 <span>New Video Every Week!</span></div>
+    <div class="ticker-item">🌈 <span>Pixar-Style 3D Animation</span></div>
+    <div class="ticker-item">🐱 <span>Cat & Rat Show</span></div>
+    <div class="ticker-item">🔢 <span>Numbers & ABCs</span></div>
+    <div class="ticker-item">🎤 <span>Sing-Along Songs</span></div>
+    <div class="ticker-item">🌟 <span>Safe for All Kids</span></div>
+    <div class="ticker-item">🦁 <span>Animal Songs</span></div>
+    <div class="ticker-item">🎶 <span>Nursery Rhymes</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item">🎵 <span>New Video Every Week!</span></div>
+    <div class="ticker-item">🌈 <span>Pixar-Style 3D Animation</span></div>
+    <div class="ticker-item">🐱 <span>Cat & Rat Show</span></div>
+    <div class="ticker-item">🔢 <span>Numbers & ABCs</span></div>
+    <div class="ticker-item">🎤 <span>Sing-Along Songs</span></div>
+    <div class="ticker-item">🌟 <span>Safe for All Kids</span></div>
+    <div class="ticker-item">🦁 <span>Animal Songs</span></div>
+    <div class="ticker-item">🎶 <span>Nursery Rhymes</span></div>
+  </div>
+</div>
+
+<!-- ══════ WHY JELLYBEAM ══════ -->
+<section class="features" id="about">
+  <div class="container">
+    <div class="section-tag">⭐ Why JellyBeans TV</div>
+    <h2 class="section-title">Learning Made Magical 🪄</h2>
+    <p class="section-sub">We create vibrant, joyful content that turns screen time into learning time — every song, every story, every giggle has a purpose.</p>
+    <div class="features-grid">
+      <div class="feat-card">
+        <span class="feat-icon">🎨</span>
+        <div class="feat-title">Vibrant Animations</div>
+        <p class="feat-desc">Pixar-inspired 3D animation with rich colours and Cocomelon-style characters that little ones absolutely adore.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🧠</span>
+        <div class="feat-title">Educational Content</div>
+        <p class="feat-desc">Every video is designed to develop ABCs, numbers, colours, shapes, and social skills through music and story.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🎵</span>
+        <div class="feat-title">Catchy Nursery Rhymes</div>
+        <p class="feat-desc">Original songs and classic nursery rhymes reimagined with modern beats that children love to sing along with.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">💛</span>
+        <div class="feat-title">Friendship & Values</div>
+        <p class="feat-desc">Stories that teach kindness, sharing, and friendship — like our beloved Cat & Rat duo who became best friends!</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🔒</span>
+        <div class="feat-title">Safe & Family Friendly</div>
+        <p class="feat-desc">100% kid-safe content. No ads interrupting videos, no inappropriate content. Trusted by parents worldwide.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🌍</span>
+        <div class="feat-title">For Every Child</div>
+        <p class="feat-desc">Simple, clear language and universal stories that work for toddlers and preschoolers of all backgrounds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ POPULAR VIDEOS ══════ -->
+<section class="videos" id="videos">
+  <div class="container">
+    <div class="section-tag">▶ Fan Favourites</div>
+    <h2 class="section-title">Popular Videos 🎬</h2>
+    <p class="section-sub">Sing along, dance, and learn with our most-loved episodes. New videos added every week!</p>
+    <div class="videos-grid">
+
+      <div class="vid-card">
+        <a class="vid-link" href="https://youtu.be/-eamFbaXLk4?si=41LrdrAnI-Uv7Yn9" target="_blank" rel="noopener noreferrer">
+          <div class="vid-thumb">
+            <img src="assets/thumbnail-zoo.png" alt="Zoo Day KidsSong thumbnail" />
+            <div class="vid-play"><div class="play-btn">▶</div></div>
+            <span class="vid-duration">2:49</span>
+          </div>
+          <div class="vid-info">
+            <div class="vid-title">Zoo Day Kids Song</div>
+            <div class="vid-meta">
+              <span class="vid-views">🎵 Nursery Rhyme</span>
+              <span class="vid-tag tag-red">New</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="vid-card">
+        <div class="vid-thumb">
+          <div class="vid-thumb-bg vt2"><span>🐘🦁</span></div>
+          <div class="vid-play"><div class="play-btn">▶</div></div>
+          <span class="vid-duration">4:10</span>
+        </div>
+        <div class="vid-info">
+          <div class="vid-title">Cat and Rat Rhymes | Meow Meow</div>
+          <div class="vid-meta">
+            <span class="vid-views">🎵 Nursery Rhyme</span>
+            <span class="vid-tag tag-blue">New</span>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+    <div class="vid-cta">
+      <a href="https://www.youtube.com/@JellyBeansTV-NurseryRhymesKids" target="_blank" class="btn-primary" style="display:inline-flex;">
+        ▶ Watch All Videos on YouTube
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CATEGORIES ══════ -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-tag" style="background:rgba(255,217,61,0.15); color:var(--jb-yellow); box-shadow:none;">🎯 Explore by Topic</div>
+    <h2 class="section-title">Browse by Category</h2>
+    <p class="section-sub">From ABCs to bedtime songs — there's always something perfect for your little one.</p>
+    <div class="cat-grid">
+      <div class="cat-card"><span class="cat-icon">🔤</span><div class="cat-name">ABCs</div><div class="cat-count">Alphabet Songs</div></div>
+      <div class="cat-card"><span class="cat-icon">🔢</span><div class="cat-name">Numbers</div><div class="cat-count">Counting Songs</div></div>
+      <div class="cat-card"><span class="cat-icon">🌈</span><div class="cat-name">Colours</div><div class="cat-count">Colour Learning</div></div>
+      <div class="cat-card"><span class="cat-icon">🐾</span><div class="cat-name">Animals</div><div class="cat-count">Animal Songs</div></div>
+      <div class="cat-card"><span class="cat-icon">🎵</span><div class="cat-name">Nursery Rhymes</div><div class="cat-count">Classic Rhymes</div></div>
+      <div class="cat-card"><span class="cat-icon">🌙</span><div class="cat-name">Bedtime</div><div class="cat-count">Lullabies</div></div>
+      <div class="cat-card"><span class="cat-icon">💃</span><div class="cat-name">Dance & Move</div><div class="cat-count">Action Songs</div></div>
+      <div class="cat-card"><span class="cat-icon">🌿</span><div class="cat-name">Nature</div><div class="cat-count">Outdoor Songs</div></div>
+      <div class="cat-card"><span class="cat-icon">🏠</span><div class="cat-name">Daily Life</div><div class="cat-count">Routine Songs</div></div>
+      <div class="cat-card"><span class="cat-icon">💛</span><div class="cat-name">Friendship</div><div class="cat-count">Values & Stories</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CHARACTERS ══════ -->
+<section class="characters" id="characters">
+  <div class="container">
+    <div class="section-tag">🎭 Meet the Stars</div>
+    <h2 class="section-title">Our Characters 🌟</h2>
+    <p class="section-sub">The lovable cast of JellyBeans TV — every character has a big heart, a bigger personality, and endless energy!</p>
+    <div class="chars-grid">
+      <div class="char-card" tabindex="0" role="button" data-name="Sam" data-role="Little play boy" data-img="Characters/Sam.png" data-desc="Playful, curious, and always ready for fun games, songs, and learning adventures.">
+        <span class="char-avatar"><img src="Characters/Sam.png" alt="Sam" /></span>
+        <div class="char-name">Sam</div>
+        <div class="char-role">Little play boy</div>
+        <p class="char-desc">Playful, curious, and always ready for fun games, songs, and learning adventures.</p>
+      </div>
+      <div class="char-card" tabindex="0" role="button" data-name="Saro" data-role="Energetic sister" data-img="Characters/Saro.png" data-desc="Full of energy and big smiles — Saro loves dancing, helping Sam, and cheering everyone on.">
+        <span class="char-avatar"><img src="Characters/Saro.png" alt="Saro" /></span>
+        <div class="char-name">Saro</div>
+        <div class="char-role">Energetic sister</div>
+        <p class="char-desc">Full of energy and big smiles — Saro loves dancing, helping Sam, and cheering everyone on.</p>
+      </div>
+      <div class="char-card" tabindex="0" role="button" data-name="Lana" data-role="Caring mom" data-img="Characters/Lana.png" data-desc="Kind, caring, and thoughtful — Lana guides the family with gentle support and loving lessons.">
+        <span class="char-avatar"><img src="Characters/Lana.png" alt="Lana" /></span>
+        <div class="char-name">Lana</div>
+        <div class="char-role">Caring mom</div>
+        <p class="char-desc">Kind, caring, and thoughtful — Lana guides the family with gentle support and loving lessons.</p>
+      </div>
+      <div class="char-card" tabindex="0" role="button" data-name="Sandro" data-role="Family’s pillar father" data-img="Characters/Sandro.png" data-desc="Strong, supportive, and wise — Sandro keeps the family together and makes every day feel safe and fun.">
+        <span class="char-avatar"><img src="Characters/Sandro.png" alt="Sandro" /></span>
+        <div class="char-name">Sandro</div>
+        <div class="char-role">Family’s pillar father</div>
+        <p class="char-desc">Strong, supportive, and wise — Sandro keeps the family together and makes every day feel safe and fun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Character popup modal -->
+<div class="modal" id="characterModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="true"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="characterModalTitle" aria-describedby="characterModalDesc">
+    <button class="modal-close" type="button" aria-label="Close" data-close="true">✕</button>
+    <div class="modal-top">
+      <div class="modal-hero">
+        <div class="modal-avatar"><img id="characterModalImg" src="" alt="" /></div>
+        <div>
+          <div class="modal-title" id="characterModalTitle"></div>
+          <div class="modal-role" id="characterModalRole"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="characterModalDesc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ TESTIMONIALS ══════ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-tag">💬 Parent Reviews</div>
+    <h2 class="section-title">What Parents Say 💛</h2>
+    <p class="section-sub">Thousands of families trust JellyBeans TV for fun, safe, educational content their children adore.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"My 3-year-old literally wakes up asking for JellyBeans TV! The Cat & Rat song is on repeat in our house. She's learned so many words from the videos!"</p>
+        <div class="testi-author">
+          <span class="testi-avatar">👩</span>
+          <div><div class="testi-name">Priya S.</div><div class="testi-role">Mom of a 3-year-old · Chennai</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"Finally a kids channel that doesn't just entertain — it actually teaches! My son learned to count to 10 entirely from JellyBeans TV. Amazing content."</p>
+        <div class="testi-author">
+          <span class="testi-avatar">👨</span>
+          <div><div class="testi-name">Arun K.</div><div class="testi-role">Dad of twins · Bangalore</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"The animation quality is stunning — like a mini Pixar film! My daughter loves Sam and Saro. She keeps singing the songs everywhere we go. So adorable!"</p>
+        <div class="testi-author">
+          <span class="testi-avatar">👩</span>
+          <div><div class="testi-name">Meera T.</div><div class="testi-role">Mom of a 4-year-old · Mumbai</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SUBSCRIBE CTA ══════ -->
+<section class="subscribe-cta">
+  <div class="cta-inner">
+    <span class="cta-emoji">🔔</span>
+    <h2 class="cta-title">Never Miss a New Episode!</h2>
+    <p class="cta-sub">Subscribe to JellyBeans TV on YouTube and hit the bell 🔔 to get notified every time a new song drops. It's free, it's fun, and your little one will love it!</p>
+    <div class="cta-btns">
+      <a href="https://www.youtube.com/@JellyBeansTV-NurseryRhymesKids" target="_blank" class="btn-white">
+        ▶ Subscribe on YouTube
+      </a>
+      <a href="https://www.youtube.com/@JellyBeansTV-NurseryRhymesKids" target="_blank" class="btn-outline-white">
+        🔔 Turn on Notifications
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ NEWSLETTER ══════ -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h2>📬 Stay in the Loop!</h2>
+    <p>Get notified about new videos, behind-the-scenes peeks and free printable activity sheets for your little ones.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="Your email address..." />
+      <button class="nl-btn">Subscribe 🎵</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">
+        <img src="assets/jellybeans-logo.png" alt="JellyBeans TV logo" />
+      </div>
+      <p>Vibrant cartoons and catchy nursery rhymes that delight and educate little ones aged 2–6. Making learning a joyful adventure, one song at a time.</p>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@JellyBeansTV-NurseryRhymesKids" target="_blank" class="social-btn s-yt">▶</a>
+        <a href="#" class="social-btn s-ig">📷</a>
+        <a href="#" class="social-btn s-fb">f</a>
+        <a href="#" class="social-btn s-tt">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Videos</h4>
+      <ul>
+        <li><a href="#">Nursery Rhymes</a></li>
+        <li><a href="#">Animal Songs</a></li>
+        <li><a href="#">ABC & Numbers</a></li>
+        <li><a href="#">Bedtime Songs</a></li>
+        <li><a href="#">Dance Songs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Characters</h4>
+      <ul>
+        <li><a href="#">Sam</a></li>
+        <li><a href="#">Saro</a></li>
+        <li><a href="#">Lana</a></li>
+        <li><a href="#">Sandro</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">For Parents</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="mailto:youtube.admin@jellybeans.co.in">Business Enquiries</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 JellyBeans TV. All rights reserved.</span>
+    <span class="footer-made">Made with <span>♥</span> for little learners everywhere 🌈</span>
+  </div>
+</footer>
+
+<script>
+// Generate floating bubbles
+const container = document.getElementById('bubblesContainer');
+const colors = ['#FF3D5A','#FFD93D','#06D6A0','#4ECDC4','#A855F7','#FF8C42','#FF6EB4'];
+for(let i = 0; i < 18; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 120 + 40;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*20+15}s;
+    animation-delay:${Math.random()*-25}s;
+  `;
+  container.appendChild(b);
+}
+
+// Smooth nav link behaviour
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+// Newsletter button
+document.querySelector('.nl-btn').addEventListener('click', function() {
+  const inp = document.querySelector('.nl-input');
+  if(inp.value.includes('@')) {
+    this.textContent = '✅ Subscribed!';
+    this.style.background = '#06D6A0';
+    inp.value = '';
+    setTimeout(() => { this.textContent = 'Subscribe 🎵'; this.style.background = ''; }, 3000);
+  } else {
+    inp.style.borderColor = '#FF3D5A';
+    setTimeout(() => inp.style.borderColor = '', 2000);
+  }
+});
+
+// Character popup modal
+(() => {
+  const modal = document.getElementById('characterModal');
+  const titleEl = document.getElementById('characterModalTitle');
+  const roleEl = document.getElementById('characterModalRole');
+  const descEl = document.getElementById('characterModalDesc');
+  const imgEl = document.getElementById('characterModalImg');
+
+  if(!modal || !titleEl || !roleEl || !descEl || !imgEl) return;
+
+  let lastActive = null;
+
+  function openModal({ name, role, desc, imgSrc }) {
+    lastActive = document.activeElement;
+    titleEl.textContent = name || '';
+    roleEl.textContent = role || '';
+    descEl.textContent = desc || '';
+    imgEl.src = imgSrc || '';
+    imgEl.alt = name ? `${name} character image` : 'Character image';
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+
+    const closeBtn = modal.querySelector('.modal-close');
+    if(closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    if(lastActive && typeof lastActive.focus === 'function') lastActive.focus();
+  }
+
+  document.querySelectorAll('.char-card[data-name]').forEach(card => {
+    const payload = () => ({
+      name: card.dataset.name,
+      role: card.dataset.role,
+      desc: card.dataset.desc,
+      imgSrc: card.dataset.img
+    });
+
+    card.addEventListener('click', () => openModal(payload()));
+    card.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(payload());
+      }
+    });
+  });
+
+  modal.addEventListener('click', (e) => {
+    const t = e.target;
+    if(t && t.getAttribute && t.getAttribute('data-close') === 'true') closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+})();
+</script>
+
+</body>
+</html>
